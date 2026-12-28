@@ -6,7 +6,7 @@
 <title>无人机：悦飞交互 · 官方网站 | mcdroneclub.com.cn</title>
 <meta name="description" content="MCDroneClub 航拍仿真模组官方站点：全系高精度 3D 无人机与 Osmo Action 6 建模、真实飞控物理、Inspire 3 双控、多版本下载与在线激活。">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f6f6'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%232563eb' stroke-opacity='.75' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%232563eb'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f6f6'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%230394CB' stroke-opacity='.75' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%230394CB'/%3E%3C/svg%3E">
 <script>document.documentElement.className = "js";</script>
 <style>
 /* ============================================================
@@ -37,9 +37,9 @@
   --glass-sh:0 1px 2px rgba(23,23,23,.05), 0 16px 38px rgba(23,23,23,.07);
   --neu-sm:5px 5px 14px rgba(23,23,23,.055), -5px -5px 14px rgba(255,255,255,1);
   --neu:8px 8px 24px rgba(23,23,23,.07), -8px -8px 24px rgba(255,255,255,1);
-  --blue:#2563eb; --blue-2:#1d4ed8; --blue-3:#3b82f6;
-  --blue-tint:rgba(37,99,235,.06); --blue-line:rgba(37,99,235,.22);
-  --blue-ring:rgba(37,99,235,.16);
+  --blue:#0394CB; --blue-2:#0279A8; --blue-3:#29B0E0;
+  --blue-tint:#eef8fd; --blue-line:rgba(3,148,203,.22);
+  --blue-ring:rgba(3,148,203,.16);
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 input,textarea,select{font:inherit;color:inherit}
 h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
 ul,ol{padding:0;list-style:none}
-::selection{background:rgba(37,99,235,.14);color:var(--ink)}
+::selection{background:rgba(3,148,203,.14);color:var(--ink)}
 :focus-visible{outline:none;box-shadow:0 0 0 2px var(--l0), 0 0 0 5px var(--blue-ring);border-radius:8px}
 .shell{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
 .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
@@ -69,14 +69,14 @@ ul,ol{padding:0;list-style:none}
 /* ---------- 环境光 + 滚动进度 ---------- */
 .ambient{position:fixed;inset:-12% -6%;z-index:0;pointer-events:none;overflow:hidden}
 .ambient .b{position:absolute;border-radius:50%;filter:blur(72px);will-change:transform}
-.ambient .b1{width:46vw;height:46vw;left:-10vw;top:-14vw;background:radial-gradient(circle at 42% 42%,rgba(232,240,255,.85),rgba(232,240,255,0) 68%);animation:drift-a 46s var(--ease) infinite alternate}
+.ambient .b1{width:46vw;height:46vw;left:-10vw;top:-14vw;background:radial-gradient(circle at 42% 42%,rgba(238,248,253,.85),rgba(238,248,253,0) 68%);animation:drift-a 46s var(--ease) infinite alternate}
 .ambient .b2{width:36vw;height:36vw;right:-8vw;top:14vh;background:radial-gradient(circle at 50% 50%,rgba(240,240,240,.8),rgba(240,240,240,0) 70%);animation:drift-b 58s var(--ease) infinite alternate}
 .ambient .b3{width:54vw;height:54vw;left:20vw;bottom:-26vw;background:radial-gradient(circle at 50% 50%,rgba(246,246,246,.85),rgba(246,246,246,0) 70%);animation:drift-c 72s var(--ease) infinite alternate}
 @keyframes drift-a{to{transform:translate3d(7vw,5vh,0) scale(1.12)}}
 @keyframes drift-b{to{transform:translate3d(-6vw,9vh,0) scale(1.08)}}
 @keyframes drift-c{to{transform:translate3d(5vw,-7vh,0) scale(1.06)}}
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:110;pointer-events:none}
-.scroll-progress i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--blue),rgba(37,99,235,.18))}
+.scroll-progress i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--blue),rgba(3,148,203,.18))}
 main,.site-foot{position:relative;z-index:1}
 
 /* ---------- 顶栏：悬浮玻璃胶囊 ---------- */
@@ -146,8 +146,8 @@ main,.site-foot{position:relative;z-index:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--l0);border:1px solid var(--line-2);font-size:13.5px;color:var(--ink);white-space:nowrap;transition:background .4s var(--ease),border-color .4s var(--ease),transform .5s var(--ease),box-shadow .4s var(--ease)}
 .btn:hover{background:var(--l1);border-color:rgba(23,23,23,.24);transform:translateY(-1px);box-shadow:var(--shadow-s)}
 .btn:active{transform:translateY(0)}
-.btn--ink{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:var(--w-label);box-shadow:0 2px 10px rgba(37,99,235,.18)}
-.btn--ink:hover{background:var(--blue-2);border-color:var(--blue-2);color:#fff;box-shadow:0 4px 16px rgba(37,99,235,.26)}
+.btn--ink{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:var(--w-label);box-shadow:0 2px 10px rgba(3,148,203,.18)}
+.btn--ink:hover{background:var(--blue-2);border-color:var(--blue-2);color:#fff;box-shadow:0 4px 16px rgba(3,148,203,.26)}
 .btn--ghost{background:transparent;border-color:var(--line)}
 .btn--ghost:hover{background:var(--l1)}
 .btn-sm{padding:8px 13px;font-size:12.5px}
@@ -210,7 +210,7 @@ main,.site-foot{position:relative;z-index:1}
 .field{width:100%;background:var(--l0);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:14.5px;line-height:1.6;color:var(--ink);transition:background .4s var(--ease),box-shadow .45s var(--ease),border-color .4s var(--ease)}
 .field::placeholder{color:var(--ink-4)}
 .field:hover{background:var(--l1)}
-.field:focus{outline:none;background:var(--l0);border-color:var(--blue-line);box-shadow:0 0 0 1px var(--blue-line),0 0 0 5px var(--blue-tint),0 12px 32px rgba(37,99,235,.06)}
+.field:focus{outline:none;background:var(--l0);border-color:var(--blue-line);box-shadow:0 0 0 1px var(--blue-line),0 0 0 5px var(--blue-tint),0 12px 32px rgba(3,148,203,.06)}
 select.field{cursor:pointer}
 textarea.field{min-height:110px;resize:vertical}
 .char-count{float:right;color:var(--ink-4);font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -328,12 +328,12 @@ textarea.field{min-height:110px;resize:vertical}
             <div class="hud-horizon">
               <svg viewBox="0 0 360 190" aria-hidden="true">
                 <rect width="360" height="190" fill="#fcfcfc" />
-                <line x1="0" y1="102" x2="360" y2="102" stroke="#2563eb" stroke-opacity="0.35" stroke-dasharray="6 5" />
-                <circle cx="180" cy="102" r="56" fill="none" stroke="#2563eb" stroke-opacity="0.16" />
-                <circle cx="180" cy="102" r="34" fill="none" stroke="#2563eb" stroke-opacity="0.32" stroke-dasharray="4 4" />
+                <line x1="0" y1="102" x2="360" y2="102" stroke="#0394CB" stroke-opacity="0.35" stroke-dasharray="6 5" />
+                <circle cx="180" cy="102" r="56" fill="none" stroke="#0394CB" stroke-opacity="0.16" />
+                <circle cx="180" cy="102" r="34" fill="none" stroke="#0394CB" stroke-opacity="0.32" stroke-dasharray="4 4" />
                 <line x1="150" y1="102" x2="170" y2="102" stroke="#171717" stroke-opacity="0.55" stroke-width="2" />
                 <line x1="190" y1="102" x2="210" y2="102" stroke="#171717" stroke-opacity="0.55" stroke-width="2" />
-                <circle cx="180" cy="102" r="3" fill="#2563eb" />
+                <circle cx="180" cy="102" r="3" fill="#0394CB" />
                 <text x="16" y="26" fill="#8a8a8a" font-size="11" font-family="monospace">DL 24mm F2.8 · 8K 25fps</text>
                 <text x="242" y="26" fill="#555555" font-size="11" font-family="monospace">ALT 120.4m</text>
                 <text x="16" y="172" fill="#555555" font-size="11" font-family="monospace">RC ●●●●●   4G ●●●●○</text>
